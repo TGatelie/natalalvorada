@@ -456,7 +456,6 @@ function crCard(e,vi,mi){
  else if(e.k==='pat')sl=[{t:'img/3d/cart_tenda.jpg',a:'img/3d/cart_arvore.jpg',n:'Momento dos patrocinadores'}];
  else sl=[{t:'img/'+(e.img||'3d/cart_ceu.jpg'),a:e.off?null:'img/3d/capa_arvore.jpg',n:e.title+' · conteúdo a criar'}];
  if(e.k==='eco'){const k=crEi++%3,v=['','2','3'][k];sl.push({t:`img/3d/idv${v}_tenda.jpg`,a:`img/3d/idv${v}_arvore.jpg`,n:`${['47','48','54'][k]} · Layout IDV${k+1} · em criação pela TG`,idv:1})}
- if(e.k==='musica'&&!(e.ids&&e.ids.every(i=>['33','34','35','36'].includes(i))))sl.unshift({t:'img/3d/capa_musica_tenda.jpg',a:'img/a/41_caleidoscopio_natalino.jpg',n:'Show de música · audiorreativo sobre a cama do conteúdo 41'});
  if(e.off)sl=sl.map(x=>({...x,a:null}));
  const id=CRS.push(sl)-1;
  return `<article class="crc" style="--c:${crCol[e.k]}">
