@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal Alvorada 2026 · Organização de conteúdos</title>
+<meta property="og:title" content="Natal Alvorada 2026 · Organização de conteúdos">
+<meta property="og:description" content="Escopo, noites, abertura passo a passo, show e conteúdos.">
+<meta property="og:image" content="https://tgatelie.github.io/natalalvorada/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tgatelie.github.io/natalalvorada/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE documento de trabalho para a equipe criativa, festivo mas organizado
+   IDEA o relógio de uma noite do festival: uma roda que gira, como a tenda vista de baixo
+   PICTURE mosaico das 46 tendas formando o céu + roda da hora com vinhetas encaixadas
+   COLOUR paleta do IDV: azul-noite #00163b, verde-floresta #0b3028, menta #95cdaa, vermelho #d6221b, ouro #f9b849
+   TYPE Montserrat (IDV) em pesos contrastados
+   LAYOUT faixas de largura total; grade de cartões que vira 2 colunas no celular */
+:root{color-scheme:dark;--bg:#00163b;--bg2:#0b3028;--ink:#f4f1e8;--soft:#b9c3d6;--menta:#95cdaa;--red:#d6221b;--gold:#f9b849;--gold2:#d39930;--line:rgba(244,241,232,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .lead{font-size:18px;color:var(--soft)}
+.sky{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.sky img{aspect-ratio:1;object-fit:cover;border-radius:50%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:2px;margin-top:22px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:12px 14px}
+.facts b{display:block;font-size:24px;color:var(--gold);white-space:nowrap}
+.facts span{font-size:13px;color:var(--soft)}
+nav.scroll{position:sticky;top:0;z-index:5;background:rgba(0,22,59,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--bg2);outline:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.panel{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel img{border-radius:8px;background:#000}
+.panel h3{margin:12px 0 6px}
+.panel p{font-size:15px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin:0 4px 4px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.filters button{font:600 14px Montserrat,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .pics{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#000}
+.card .pics img{width:100%;height:150px;object-fit:cover}
+.card .pics img.t{object-fit:contain;padding:6px}
+.card .txt{padding:10px 14px 14px}
+.card.vid .pics{display:block}.card.vid .pics video{width:100%;aspect-ratio:16/9;display:block;background:#000}.card.vid{grid-column:span 2}.play{display:block;margin-top:8px;font:700 14px Montserrat,sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}.play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card .num{color:var(--gold);font-weight:800;margin-right:6px}
+.card h3{font-size:17px}
+.card p{font-size:14px;color:var(--soft);margin:6px 0 8px}
+.card .lbl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);font-size:13px;color:var(--soft);padding:4px 14px 0}
+.count{font-size:14px;color:var(--soft);margin-bottom:10px}
+.vtable{width:100%;border-collapse:collapse;font-size:15px}
+.vtable th,.vtable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.vtable th{color:var(--menta);font-weight:600;font-size:14px}
+.vtable td:first-child{white-space:nowrap;font-weight:700;color:var(--gold)}
+.scrollx{overflow-x:auto}
+.wheelbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,44px);align-items:start}
+.fig{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Montserrat,sans-serif}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sched time{font-weight:800;font-size:18px;color:var(--gold);white-space:nowrap}
+.sched b{display:block}
+.sched span{font-size:14px;color:var(--soft)}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.hour{border-radius:14px;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.hour time{font-size:30px;font-weight:800;color:var(--gold)}
+.hour img{border-radius:50%;width:120px;margin:10px 0;background:#000}
+.hour p{font-size:14px;color:var(--soft)}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qs li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px}
+.small{font-size:13px;color:var(--soft)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tg figure{margin:0}
+.tg img{border-radius:10px;aspect-ratio:1;object-fit:cover}
+.tg figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.wheelbox,.two{grid-template-columns:minmax(0,1fr)}.hours{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card .pics img{height:110px}.card .txt{padding:8px 10px 10px}.card p{display:none}.card .lbl{display:none}.sky{grid-template-columns:repeat(6,minmax(0,1fr))}.hours{grid-template-columns:minmax(0,1fr)}.vtable{font-size:13px}.vtable td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.spin{animation:spin 240s linear infinite;transform-origin:50% 50%;transform-box:fill-box}@keyframes spin{to{transform:rotate(360deg)}}}
+.cr-wrap{margin-top:6px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.cr{position:relative;min-width:1700px;padding:34px 30px 14px 132px}
+.cr-ruler{position:relative;height:22px;margin-bottom:6px}
+.cr-ruler span{position:absolute;top:0;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+.cr-ruler span.h{color:var(--ink);font-weight:700}
+.cr-grid{position:absolute;top:56px;bottom:14px;left:132px;right:30px;pointer-events:none}
+.cr-grid i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.cr-lane{position:relative;height:46px;margin-bottom:6px}
+.cr-lane>b{position:absolute;left:-120px;top:0;width:112px;height:100%;display:flex;align-items:center;font-size:14px;font-weight:700}
+.cr-blk{position:absolute;top:0;height:100%;border-radius:6px;overflow:hidden;font-size:12px;font-weight:700;line-height:1.15;padding:4px 5px;display:flex;align-items:center;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(0,22,59,.35)}
+.cr-blk.thin{padding:0;min-width:4px}
+.cr-pin{position:absolute;top:-30px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;background:var(--red);padding:2px 6px;border-radius:999px}
+.cr-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:14px}
+.cr-leg span{display:inline-flex;align-items:center;gap:6px}
+.cr-leg i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.cr-list{max-height:520px;overflow:auto;padding-right:6px}
+.plist{list-style:none;padding:0;margin:14px 0 0;columns:2 420px;column-gap:28px;font-size:14px}.plist li{display:grid;grid-template-columns:2.2em 1fr auto;gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid}.plist .n{color:var(--gold);font-weight:700;grid-row:span 2}.plist b{font-weight:600}.plist li>span:not(.n){grid-column:2;color:var(--soft);font-size:13px}.plist time{grid-column:3;grid-row:1;color:var(--soft)}
+.np-nav{display:flex;gap:8px;align-items:stretch;margin:18px 0 14px}.np-nav>button{flex:0 0 44px;font:800 26px Montserrat,sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:12px;cursor:pointer}.np-nav>button:disabled{opacity:.3;cursor:default}
+.np-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;flex:1;padding-bottom:4px}.np-strip button{flex:0 0 auto;max-width:150px;text-align:left;font:600 12px/1.3 Montserrat,sans-serif;color:var(--soft);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;white-space:normal}.np-strip button time{display:block;color:var(--gold);font-weight:800;font-size:14px}.np-strip button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}.np-strip button[aria-pressed=true] time{color:var(--bg)}
+.np-page{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);min-height:420px}
+.np-head time{display:block;font-size:clamp(30px,5vw,52px);font-weight:800;color:var(--gold);line-height:1.05}.np-head h3{font-size:clamp(20px,2.6vw,28px);margin:6px 0 2px}.np-head p{color:var(--soft);margin:0 0 18px}.np-n{float:right;color:var(--soft);font-size:13px}
+.np-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,36px)}
+.np-dl{margin:0;display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}.np-dl div{background:var(--bg2);padding:10px 14px}.np-dl dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--menta);font-weight:700}.np-dl dd{margin:2px 0 0}.np-dl .warn{background:#5a1410}.np-dl .obs{background:#0f3a5a}.np-dl .warn dt{color:var(--gold)}
+.np-body video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.np-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.np-c{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#000;color:var(--ink);cursor:pointer;text-align:left;font:600 12px/1.25 Montserrat,sans-serif}.np-c img{width:100%;aspect-ratio:1;object-fit:contain}.np-c span{display:block;padding:5px 7px;background:rgba(255,255,255,.06)}.np-c.on{border-color:var(--gold)}.np-player{margin-top:12px}
+@media(max-width:860px){.np-body{grid-template-columns:minmax(0,1fr)}}
+.moms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.mom{margin:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;overflow:hidden}.mom img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000}.mom figcaption{padding:12px 14px}.mom b{display:block;font-size:17px}.mom span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.moms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crv{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.crc{flex:0 0 190px;scroll-snap-align:start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.crc.go{cursor:pointer}.crc.go:hover,.crc.go:focus-visible{border-color:var(--gold);outline:none}
+.crc header{display:flex;justify-content:space-between;align-items:baseline}.crc time{font-weight:800;font-size:20px;color:var(--gold)}.crc header span{font-size:12px;color:var(--soft)}
+.crk{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}.crc h4{margin:0;font-size:15px;line-height:1.2;min-height:1.2em}
+.crp,.crm{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}.crp{background:#e0568a;color:#fff}.crm{background:#d6221b;color:#fff}
+.crt{background:#000;border-radius:10px;padding:6px}.crt img{width:100%;aspect-ratio:1;object-fit:contain}
+.cra{background:#000;border-radius:10px;height:92px;overflow:hidden;display:grid;place-items:center}.cra img{width:100%;height:100%;object-fit:cover}.cra img[src*="capa_arvore"]{object-fit:contain}.cra span{font-size:12px;color:#5c6f99}
+.crmini{display:flex;gap:6px}.crmini img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#000}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;cursor:zoom-in}
+.sl .crt{display:block}.sl .cra{display:grid}.cra i{font-size:12px;color:#5c6f99;font-style:normal}
+.crmini button{padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;line-height:0}.crmini button.on{border-color:var(--gold)}
+.crn{font-size:12px;color:var(--soft);min-height:1.3em}
+.crgo{margin-top:auto;align-self:flex-start;font:700 12px Montserrat,sans-serif;color:var(--gold);background:none;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;cursor:pointer}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,10,30,.94);display:flex;align-items:center;justify-content:center;gap:10px;padding:16px}.lb[hidden]{display:none}
+.lb-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:16px;align-items:center;max-width:1100px;width:100%}
+.lb-t img,.lb-t video{width:100%;max-height:78vh;object-fit:contain;display:block;background:#000;border-radius:12px}.lb-a{background:#000;border-radius:12px;display:grid;place-items:center;min-height:200px}.lb-a img{width:100%;max-height:78vh;object-fit:contain}.lb-a i{color:#5c6f99;font-style:normal}
+.lb-cap{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.lb-cap b{font-size:18px}.lb-cap span{margin-left:auto;color:var(--soft)}.lb-cap .play{margin:0}
+.lb-p,.lb-n,.lb-x{font:800 28px Montserrat,sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:12px;width:48px;height:48px;cursor:pointer;flex:0 0 auto}.lb-x{position:absolute;top:14px;right:14px;font-size:20px}.lb-p[hidden],.lb-n[hidden]{visibility:hidden;display:block}
+@media(max-width:760px){.lb-in{grid-template-columns:minmax(0,1fr)}.lb-p,.lb-n{position:absolute;bottom:16px}.lb-p{left:16px}.lb-n{right:16px}}
+.cra{height:auto!important;aspect-ratio:1;padding:6px}.cra img{object-fit:contain!important}
+.lb-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.lb-a{aspect-ratio:1;min-height:0}.lb-t img,.lb-a img{max-height:70vh;aspect-ratio:1}
+.card .pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.card .pics img{object-fit:contain!important;padding:6px;aspect-ratio:1;height:auto!important}
+.crtx{height:96px;display:flex;flex-direction:column;gap:4px;overflow:hidden}.crk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3}.crc h4{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.crpills{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}.crp,.crm{white-space:nowrap}
+.crc header{height:28px}.crn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crmini{gap:5px}.crmini img{width:34px;height:34px}.crmini button.idv{border:2px dashed var(--gold);position:relative}.crmini button.idv::after{content:"+";position:absolute;right:-4px;top:-6px;background:var(--gold);color:var(--bg);font:800 11px/14px Montserrat,sans-serif;width:14px;height:14px;border-radius:50%}
+.tgmods{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.tgmod h3{margin:0 0 2px}.tgmod .small{margin:0 0 12px}
+.tgmod .grid{grid-template-columns:repeat(auto-fill,minmax(230px,280px))}.card.tg{border:2px dashed var(--gold)}.tgtag{background:var(--gold);color:var(--bg)}
+@media(max-width:860px){.tgmods{grid-template-columns:minmax(0,1fr)}}
+.sbst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sbst span{font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}.sbst .ok{background:#95cdaa;color:#0b3028}.sbst .wait{background:#f9b849;color:#00163b}
+.sbsc{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}.sbsc li{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px}.sbsc span{color:var(--gold);margin-left:6px}
+.spg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.spb{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px}.spb.ph{border:2px dashed var(--gold)}
+.spi{display:grid;grid-template-columns:1fr 1fr;gap:6px}.spi img,.spi span{width:100%;aspect-ratio:1;object-fit:contain;background:#000;border-radius:8px}.spi span{display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.2;padding:6px}.spi small{font-weight:600;opacity:.8}
+.spb h4{margin:8px 0 2px;font-size:14px}.spb p{margin:0;font-size:12px;color:var(--soft)}
+@media(max-width:860px){.spg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}.scope>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}.scope h3{margin:0 0 8px;color:var(--gold)}.scope ul{margin:0;padding-left:18px}.scope li{margin:4px 0}
+.heroidv{width:100%;border-radius:16px;display:block;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+section{scroll-margin-top:58px}
+</style>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Seções"><a href="#perguntas">Escopo</a><a href="#cronograma">As noites</a><a href="#noite12">Abertura passo a passo</a><a href="#storyboard">Show Natal Alvorada</a><a href="#momentos">Momentos</a><a href="#conteudos">Conteúdos</a><a href="#patrocinadores">Patrocinadores</a></nav>
+<header class="band">
+ <div class="wrap hero" style="grid-template-columns:minmax(0,1fr)">
+  <div>
+   <h1>Natal Alvorada 2026</h1>
+   <p class="lead" style="margin-top:10px;font-size:24px;color:var(--gold);font-weight:700">Organização de conteúdos</p>
+   <div class="facts">
+    <div><b>46</b><span>conteúdos</span></div>
+    <div><b>24 noites</b><span>12/12/2026 a 05/01/2027</span></div>
+    <div><b>18h–22h</b><span>4 horas por noite</span></div>
+    <div><b>7</b><span>shows por noite</span></div>
+   </div>
+  </div>
+  
+ </div>
+</header>
+
+
+
+<section class="band" id="perguntas">
+ <div class="wrap">
+  <h2>Escopo</h2>
+  <div class="scope">
+   <div><h3>Pronto</h3><ul><li>46 conteúdos audiorreativos (1 a 46)</li><li>Show Natal Alvorada: trilha do Nado aprovada</li></ul></div>
+   <div><h3>Em criação</h3><ul><li>Layout IDV1, IDV2 e IDV3 (TG)</li><li>Natalino 1 · Velas e estrelas: layout pronto, falta animar (TG)</li></ul></div>
+   <div><h3>Falta criar</h3><ul><li>Momento Petrobras (30 s) e Momento dos patrocinadores (vinheta de 60 s)</li><li>Cartelas IDV e Petrobras</li><li>Mais 2 natalinos (TG)</li><li>2 partículas audiorreativas para shows</li><li>Conteúdo da chegada do Presidente e versão estática com o logo para a fala</li><li>Cartelas do Banco do Brasil (o logo ainda não chegou) e da BB Seguros</li></ul></div>
+   <div><h3>Falta aprovar ou decidir</h3><ul><li>Organização de conteúdo dos 3 modelos de noite (abertura, padrão e com show): falta aprovação do Batman</li><li>Roteiro e storyboard do Show Natal Alvorada (Duda): falta aprovação do Batman</li><li>Quais noites terão show e em que horários</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="cronograma">
+ <div class="wrap">
+  <h2>As noites, 18h às 22h</h2>
+  <p>Cada meia hora: Momento Petrobras → <b>Show Natal Alvorada</b> → Audiorreativo.</p><div class="sbst"><span class="wait">Proposta de organização: falta aprovação do Batman</span></div>
+  <div class="filters" id="cr-tabs" role="group" aria-label="Escolher noite">
+   <button type="button" data-n="abertura" aria-pressed="true">Noite de abertura</button>
+   <button type="button" data-n="padrao" aria-pressed="false">Noite padrão</button>
+   <button type="button" data-n="show" aria-pressed="false">Noite com show</button>
+  </div>
+  <div class="crv" id="crv"></div>
+  <p class="small" id="cr-note" style="margin-top:8px"></p>
+ </div>
+</section>
+
+<section class="band" id="noite12" tabindex="-1">
+ <div class="wrap">
+  <h2>Abertura passo a passo</h2>
+  <p>Uma página por momento. Toque num horário ou use as setas.</p>
+  <div class="np-nav"><button type="button" id="np-prev" aria-label="Anterior">‹</button><div class="np-strip" id="np-strip"></div><button type="button" id="np-next" aria-label="Próximo">›</button></div>
+  <div class="np-page" id="np-page" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band alt" id="storyboard">
+ <div class="wrap two">
+  <div>
+   <h2>Show Natal Alvorada</h2>
+   <p>Um show audiovisual com a árvore, a tenda e as luzes sincronizadas com a trilha sonora.<br>8 minutos de duração<br>7 exibições por noite</p>
+   <div class="sbst"><span class="ok">✓ Trilha sonora criada pelo Nado e aprovada</span><span class="wait">Roteiro e storyboard: Duda · falta aprovação do Batman</span></div>
+   <h3 style="margin:18px 0 6px">Sinopse</h3>
+   <p>Uma estrela dourada atravessa o céu da tenda e leva o público numa viagem pelos ritmos do Brasil até o Natal em Brasília. O Natal chega pelo sertão em xilogravura de cordel, vira festa de arraial no forró e ganha as saias rodadas do carimbó no Pará. Depois desce no cerrado, em casa no Alvorada, entre ipês e vaga-lumes. Um silêncio abre espaço para a Bahia, poética e orquestrada, e tudo explode no samba: o domo inteiro acende num caleidoscópio de carnaval e Natal. O show termina no emblema do Natal Alvorada, com a tenda e a árvore juntas.</p>
+   <ol class="sbsc"><li><b>Baião</b><span>0:08</span></li><li><b>Forró</b><span>1:09</span></li><li><b>Carimbó</b><span>1:53</span></li><li><b>Sertanejo</b><span>2:55</span></li><li><b>Bahia orquestrada</b><span>4:20</span></li><li><b>Samba</b><span>5:00</span></li><li><b>Emblema</b><span>6:20</span></li></ol>
+
+  </div>
+  <video controls playsinline preload="metadata" poster="img/v/capa_tenda.jpg" src="vid/show_viagem.mp4" style="width:100%;border-radius:12px;background:#000"></video>
+ </div>
+</section>
+
+<section class="band" id="momentos">
+ <div class="wrap">
+  <h2>Os momentos da noite</h2>
+  <div class="moms"><figure class="mom"><img src="img/3d/capa_tenda.jpg" alt=""><figcaption><b>Show Natal Alvorada</b><span>8 min · 7× por noite · timecode</span></figcaption></figure><figure class="mom"><img src="img/3d/cart_petro_tenda.jpg" alt=""><figcaption><b>Momento Petrobras</b><span>30 s · abre cada show · 7×</span></figcaption></figure><figure class="mom"><img src="img/3d/cart_tenda.jpg" alt=""><figcaption><b>Momento dos patrocinadores</b><span>60 s · logos na tenda, nomes na árvore · 4×</span></figcaption></figure><figure class="mom"><img src="img/t/29_gravura_em_cores.jpg" alt=""><figcaption><b>Audiorreativo</b><span>entre os shows · conteúdos sorteados + playlist</span></figcaption></figure><figure class="mom"><img src="img/3d/capa_musica_tenda.jpg" alt=""><figcaption><b>Show de música</b><span>atração no palco · conteúdos gráficos e artísticos, pouco natalinos, no audiorreativo · cama: conteúdo 41</span></figcaption></figure></div>
+ </div>
+</section>
+
+<section class="band alt" id="conteudos">
+ <div class="wrap">
+  <h2>Os conteúdos, cada um em par: tenda e árvore</h2>
+  <p>Esquerda: tenda. Direita: árvore. ▶ abre o previz.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar conteúdos"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="tgmods">
+   <div class="tgmod"><h3>Módulo audiorreativo com a IDV</h3><p class="small">Observação: conteúdo sendo criado pela TG.</p><div class="grid"><article class="card tg"><div class="pics"><img class="t" src="img/3d/idv_tenda.jpg" alt="Audiorreativo com a IDV, tenda" loading="lazy"><img src="img/3d/idv_arvore.jpg" alt="Audiorreativo com a IDV, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">47</span>Layout IDV1</h3><span class="tag tgtag">Em criação pela TG</span></div></article><article class="card tg"><div class="pics"><img class="t" src="img/3d/idv2_tenda.jpg" alt="Layout IDV2, tenda" loading="lazy"><img src="img/3d/idv2_arvore.jpg" alt="Layout IDV2, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">48</span>Layout IDV2</h3><span class="tag tgtag">Em criação pela TG</span></div></article><article class="card tg"><div class="pics"><img class="t" src="img/3d/idv3_tenda.jpg" alt="Layout IDV3, tenda" loading="lazy"><img src="img/3d/idv3_arvore.jpg" alt="Layout IDV3, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">54</span>Layout IDV3</h3><span class="tag tgtag">Em criação pela TG</span></div></article></div></div>
+   <div class="tgmod"><h3>Módulo natalino</h3><p class="small">A TG está criando 3 conteúdos natalinos.</p><div class="grid"><article class="card tg"><div class="pics"><img class="t" src="img/3d/natal1_tenda.jpg" alt="Natalino 1, tenda" loading="lazy"><img src="img/3d/natal1_arvore.jpg" alt="Natalino 1, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">49</span>Natalino 1 · Velas e estrelas</h3><p>Mandala de velas, laços e estrelas na tenda, faixas natalinas na árvore</p><span class="tag tgtag">Layout pronto · falta animar</span></div></article><article class="card tg"><div class="pics"><img class="t" src="img/3d/natal_criar.jpg" alt="Natalino 2, tenda" loading="lazy"><img src="img/3d/natal_criar_arvore.jpg" alt="Natalino 2, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">50</span>Natalino 2</h3><p>Novo conteúdo natalino</p><span class="tag tgtag">A criar pela TG</span></div></article><article class="card tg"><div class="pics"><img class="t" src="img/3d/natal_criar.jpg" alt="Natalino 3, tenda" loading="lazy"><img src="img/3d/natal_criar_arvore.jpg" alt="Natalino 3, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">51</span>Natalino 3</h3><p>Novo conteúdo natalino</p><span class="tag tgtag">A criar pela TG</span></div></article></div></div>
+   <div class="tgmod"><h3>Módulo partículas audiorreativas para shows</h3><p class="small">Faltam criar 2 conteúdos (Caio).</p><div class="grid"><article class="card tg"><div class="pics"><img class="t" src="img/3d/part_criar.jpg" alt="Partículas 1, tenda" loading="lazy"><img src="img/3d/part_criar_arvore.jpg" alt="Partículas 1, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">52</span>Partículas 1</h3><span class="tag tgtag">A criar pelo Caio</span></div></article><article class="card tg"><div class="pics"><img class="t" src="img/3d/part_criar.jpg" alt="Partículas 2, tenda" loading="lazy"><img src="img/3d/part_criar_arvore.jpg" alt="Partículas 2, árvore" loading="lazy"></div><div class="txt"><h3><span class="num">53</span>Partículas 2</h3><span class="tag tgtag">A criar pelo Caio</span></div></article></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="patrocinadores">
+ <div class="wrap">
+  <h2>Patrocinadores</h2>
+  <p>As quatro cartelas estão a criar. Ajuste: tirar o logo da base da árvore.</p>
+  <div class="spg"><div class="spb"><div class="spi"><img src="img/3d/cart_tenda.jpg" alt="Cartela IDV (noite), tenda"><img src="img/3d/cart_arvore.jpg" alt="Cartela IDV (noite), árvore"></div><h4>Cartela IDV (noite)</h4><p>A criar · fecha o momento</p></div><div class="spb"><div class="spi"><img src="img/3d/cart_petro_tenda.jpg" alt="Cartela Petrobras (dia), tenda"><img src="img/3d/cart_petro_arvore.jpg" alt="Cartela Petrobras (dia), árvore"></div><h4>Cartela Petrobras (dia)</h4><p>A criar · bloco de 30 s</p></div><div class="spb ph"><div class="spi"><span style="background:#fcfc30;color:#465eff">Banco do Brasil<br><small>tenda</small></span><span style="background:#fcfc30;color:#465eff">Banco do Brasil<br><small>árvore</small></span></div><h4>Banco do Brasil</h4><p>A criar · 10 s · logo ainda não chegou</p></div><div class="spb ph"><div class="spi"><span style="background:#465eff;color:#fcfc30">BB Seguros<br><small>tenda</small></span><span style="background:#465eff;color:#fcfc30">BB Seguros<br><small>árvore</small></span></div><h4>BB Seguros</h4><p>A criar · 10 s · logo na pasta PATROCINADORES</p></div></div>
+  <h3 style="margin:30px 0 10px">Momento dos patrocinadores · 60 s · 4× por noite</h3>
+  <div class="scrollx"><table class="vtable">
+   <thead><tr><th>Tempo</th><th>Bloco</th><th>Tenda (com logo)</th><th>Árvore (só palavras)</th></tr></thead>
+   <tbody>
+    <tr><td>0:00–0:30</td><td>Petrobras</td><td>Cartela Petrobras animada: gomos verde e amarelo abrem do centro para a borda, logo BR nas 4 direções</td><td>Palavra PETROBRAS correndo nas faixas, depois uma palavra de fim de ano por anel</td></tr>
+    <tr><td>0:30–0:40</td><td>Banco do Brasil</td><td>Logo BB em azul e amarelo, repetido em roda</td><td>BANCO DO BRASIL escrito na faixa da base</td></tr>
+    <tr><td>0:40–0:50</td><td>BB Seguros</td><td>Logo BB Seguros central, anéis girando</td><td>BB SEGUROS escrito, faixas alternando sentido</td></tr>
+    <tr><td>0:50–1:00</td><td>Petrobras</td><td>Fecha na cartela IDV noturna com logo Petrobras e marca do evento</td><td>PETROBRAS + NATAL ALVORADA na tipografia da marca</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small" style="margin-top:8px">Proposta de conteúdo de cada bloco. Os logos prontos estão em <code>APOIO\12_IDV_NATAL\PATROCINADORES</code> (BB Seguros e Petrobras); o logo do Banco do Brasil não está na pasta.</p>
+  <h3 style="margin:24px 0 8px">Momento Petrobras · 30 s</h3>
+  <p>Telas apagam → ponto dourado → cometa → árvore acende até a estrela → "Petrobras apresenta". 7× por noite.</p>
+ </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<footer>Feito a partir da pasta NATAL NO ALVORADA (CLAUDE.md, APROVACAO, TG_ELEMENTOS, PIXEL MAP) e dos PDFs de projeto, layout, rider, storyboard e IDV · 02/12/2026</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Ampliar"><button type="button" class="lb-x" aria-label="Fechar">✕</button><button type="button" class="lb-p" aria-label="Anterior">‹</button><div class="lb-in"></div><button type="button" class="lb-n" aria-label="Próximo">›</button></div>
+<script>
+{
+const M={baiao:['Audiorreativo · Baião / sertão','#f1a12e','#00163b'],forro:['Audiorreativo · Forró / arraial','#d6221b','#fff'],carimbo:['Audiorreativo · Carimbó / Norte','#e0568a','#fff'],cerrado:['Audiorreativo · Sertanejo / Cerrado','#95cdaa','#0b3028'],baiana:['Audiorreativo · Bahia / mar','#3fa7d6','#00163b'],samba:['Audiorreativo · Samba / festa','#f9b849','#00163b'],ceu:['Audiorreativo · Céu / estrela','#f4f1e8','#00163b']};
+const C=[
+['1','Círculos','A_circulos',1,'samba','Círculos sobrepostos anos 70: anéis na tenda, linhas na árvore'],
+['2','Geométrico','B_geometrico',1,'baiao','Xadrez e losangos em vermelho e creme'],
+['3','Enfeites','C_esferas',1,'samba','Bolas de Natal flutuando em roda'],
+['4','Mosaico','D_mosaico',1,'samba','Mosaico vermelho e verde em anéis concêntricos'],
+['5','Tropical','E_tropical',1,'carimbo','Folhagens e padrões tropicais saturados'],
+['6','Chita','F_chita',1,'forro','Flores de chita em vermelho e verde'],
+['7','Trama','G_trama',1,'samba','Retalhos e tramas de tecido'],
+['8','Brasília','H_brasilia',1,'ceu','Brasília em blocos e eixos, azul e branco'],
+['9','Estrela d’Alva','I_estrela_dalva',1,'ceu','Espaço profundo com a estrela no centro'],
+['10','Folia de Reis','J_folia_de_reis',1,'forro','Fitas e raios coloridos da folia'],
+['11','Modernista','K_modernista',1,'ceu','Anéis modernistas, paisagem e casario'],
+['12','Revoada','L_revoada',1,'carimbo','Pássaros em revoada, explosão de cor'],
+['13','Ciranda','M_ciranda',1,'forro','Figuras de mãos dadas em roda'],
+['14','Bandeirinhas','N_bandeirinhas',1,'forro','Bandeirinhas e losangos de festa'],
+['15','Tropicália','O_tropicalia',1,'carimbo','Psicodelia tropical em ondas'],
+['16','Águas','P_aguas',1,'baiana','Água verde-azulada com bolhas e reflexos'],
+['17','Frevo','17_frevo',2,'samba','Sombrinhas e cores do frevo'],
+['18','Bumba Meu Boi','18_bumba_meu_boi',2,'carimbo','Bordados e fitas do boi'],
+['19','Maracatu','19_maracatu',2,'baiana','Estandartes e coroas em roda'],
+['20','Presépio de Barro','20_presepio_de_barro',2,'baiao','Presépio artesanal noturno, figuras de barro'],
+['21','Reisado de Luz','21_reisado_de_luz',2,'forro','Neon colorido em curvas matemáticas'],
+['22','Praia de Natal','22_praia_de_natal',2,'baiana','Areia, mar e guarda-sóis em faixas'],
+['23','Cataventos','23_cataventos',2,'forro','Cataventos girando no azul'],
+['24','Pipas','24_pipas',2,'forro','Pipas e rabiolas num céu de fim de tarde'],
+['25','Pelourinho','25_pelourinho',2,'baiana','Casario colorido do Pelourinho'],
+['26','Bossa Natal','26_bossa_natal',2,'samba','Calçadão e blocos de cor da bossa'],
+['27','Frutas do Brasil','27_frutas_do_brasil',2,'carimbo','Frutas cortadas: carambola, laranja, melancia'],
+['28','Bichos em Família','28_bichos_em_familia',2,'cerrado','Bichos brasileiros em cenas de Natal'],
+['29','Gravura em Cores','29_gravura_em_cores',2,'baiao','Gravura de cordel colorida'],
+['30','Renda de Cores','30_renda_de_cores',2,'baiana','Rendas e bilros em cor'],
+['31','Marajoara Pop','31_marajoara_pop',2,'carimbo','Grafismo marajoara em cores pop'],
+['32','Fitinhas do Bonfim','32_fitinhas_do_bonfim',2,'baiana','Fitinhas penduradas, ondulando'],
+['33','Palavras · Nebulosa','33_palavras_nebulosa',3,'ceu','Partículas na tenda; palavras na árvore'],
+['34','Palavras · Hiperespaço','34_palavras_hiperespaco',3,'ceu','Túnel de partículas; palavras na árvore'],
+['35','Palavras · Mar de Dados','35_palavras_mar_de_dados',3,'ceu','Ondas de pontos; palavras na árvore'],
+['36','Palavras · Luz de Natal','36_palavras_luz_de_natal',3,'ceu','Luzes quentes; palavras na árvore'],
+['37','Noel Vaqueiro','37_noel_vaqueiro',3,'baiao','Papai Noel em cordel (marionete), cenário do sertão'],
+['38','Noel Sanfoneiro','38_noel_sanfoneiro',3,'baiao','Marionete com sanfona, festa'],
+['39','Noel Jangadeiro','39_noel_jangadeiro',3,'baiana','Marionete na jangada, mar'],
+['40','Noel Voador','40_noel_voador',3,'ceu','Marionete voando, céu'],
+['41','Caleidoscópio Natalino','41_caleidoscopio_natalino',4,'cerrado','Camadas da TG girando: estrela, bolas, sinos, presentes'],
+['42','Mandala das Araras','42_mandala_das_araras',4,'cerrado','Araras espelhadas em anéis'],
+['43','Medalhão do Cerrado','43_medalhao_do_cerrado',4,'cerrado','Medalhão com lobos, araras, buritis e pequi'],
+['44','Azulejos de Natal','44_azulejos',4,'cerrado','Azulejos modulares em xadrez'],
+['45','Rosetas','45_rosetas',4,'cerrado','Rosetas e flores rolando'],
+['46','Bichos do Cerrado','46_bichos_do_cerrado',4,'cerrado','Lobo-guará, tamanduá, arara e tesourinha andando']
+];
+const SMU=['1','2','4','7','11','5','15','16','21','30','31','44','45','33','34','35'];
+const S={1:'Série 1',2:'Série 2',3:'Série 3',4:'Série 4 · Cerrado em festa'};
+const tag=k=>`<span class="tag" style="background:${M[k][1]};color:${M[k][2]}">${M[k][0]}</span>`;
+
+const grid=document.getElementById('grid'),count=document.getElementById('count');
+const F=[['todos','Todos'],...Object.keys(M).map(k=>[k,M[k][0]]),['musica','♪ Show de música']];
+let cur='todos';
+const fb=document.getElementById('filters');
+fb.innerHTML=F.map(f=>`<button type="button" id="f-${f[0]}" data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}</button>`).join('');
+function render(){
+ const L=C.filter(c=>cur==='todos'||cur===c[4]||(cur==='musica'&&SMU.includes(c[0])));
+ count.textContent=L.length+(L.length===1?' conteúdo':' conteúdos');
+ grid.innerHTML=L.map(c=>`<article class="card" data-arq="${c[2]}" data-s="${c[3]}"><div class="pics"><img class="t" src="img/t/${c[2]}.jpg" alt="${c[1]}, tenda vista de baixo" loading="lazy"><img src="img/a/${c[2]}.jpg" alt="${c[1]}, árvore" loading="lazy"></div><div class="lbl"><span>Tenda</span><span>Árvore</span></div><div class="txt"><h3><span class="num">${c[0]}</span>${c[1]}</h3><p>${c[5]}</p>${tag(c[4])}${SMU.includes(c[0])?'<span class="tag" style="background:#5c6f99;color:#fff">♪ show de música</span>':''}<button type="button" class="play">▶ Assistir previz</button></div></article>`).join('');
+}
+const VLOCAL=false;
+const vsrc=(arq,s)=>VLOCAL?`../../../APROVACAO/${s==1?'SITE':s==2?'SITE_SERIE2':'SITE_SERIE3'}/videos/${arq}.mp4`:`vid/${arq}.mp4`;
+grid.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const card=b.closest('.card'),pics=card.querySelector('.pics');
+ if(card.classList.toggle('vid')){pics.dataset.html=pics.innerHTML;pics.innerHTML=`<video controls autoplay playsinline src="${vsrc(card.dataset.arq,card.dataset.s)}"></video>`;b.textContent='✕ Fechar vídeo';}
+ else{pics.innerHTML=pics.dataset.html;b.textContent='▶ Assistir previz';}});
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+const TG=[['tg1','Mosaico animal do Alvorada'],['tg10','Lobo-guará (camada)'],['tg2','Mosaico botânico'],['tg9','Buriti (camada)'],['tg3','Roseta sol e flor'],['tg5','Rosácea natalina'],['tg4','Azulejo sol radiante'],['tg6','Caleidoscópio: 9 camadas'],['tg8','Mandala das araras: 9 camadas'],['tg7','Medalhão: 19 camadas'],['tg11','Prévia série 4 tenda + árvore']];
+if(document.getElementById('tg'))document.getElementById('tg').innerHTML=TG.map(t=>`<figure><img src="img/x/${t[0]}.jpg" alt="${t[1]}" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`).join('');
+
+
+const NP=[
+['18:00','18:00:30','Momento Petrobras 1','30 s · abre a noite',null,'img:3d/cart_petro_tenda.jpg',
+ {Palco:'Abertura dos portões',Tenda:'Momento Petrobras',Árvore:'Apagada até o botão',Som:'Áudio do Momento Petrobras'}],
+['18:00:30','18:59:30','Audiorreativo · Abertura','Público chegando',['eco',['1','4','41']],null,
+ {Palco:'Público chegando',Tenda:'Círculos, Mosaico e Caleidoscópio Natalino',Árvore:'Apagada até o botão',Luz:'Estado de abertura',Som:'Playlist aleatória'}],
+['18:15','18:16','Momento dos patrocinadores 1','60 s',null,'img:3d/cart_tenda.jpg',
+ {Tenda:'Logos dos patrocinadores',Árvore:'Apagada',Som:'Áudio do momento'}],
+['18:30','18:31','Momento dos patrocinadores 2','60 s',null,'img:3d/cart_tenda.jpg',
+ {Tenda:'Logos dos patrocinadores',Árvore:'Apagada',Som:'Áudio do momento'}],
+['18:59:30','19:00','Momento Petrobras 2','30 s · abre o Pé de Cerrado',null,'img:3d/cart_petro_tenda.jpg',
+ {Tenda:'Momento Petrobras',Árvore:'Apagada',Som:'Áudio do Momento Petrobras'}],
+['19:00','19:20','Pé de Cerrado','Show de música no palco',['musica',['32','6','46']],null,
+ {Palco:'Apresentação do grupo Pé de Cerrado',Tenda:'Fitinhas do Bonfim, Chita e Bichos do Cerrado',Árvore:'Apagada',Luz:'Luz do palco',Som:'Som do palco'}],
+['19:20','19:29:30','Chegada do Presidente','Caminhonete com decoração natalina',null,'img:3d/chegada.jpg',
+ {Palco:'Chegada do Presidente da República',Tenda:'Conteúdo especial: céu em espiral com cometas e moldura de pinheiros, sem logo',Obs:'A criar: conteúdo exclusivo para a chegada e a fala do Presidente',Árvore:'Apagada, em espera',Som:'Som do palco'}],
+['19:29:30','19:38','Botão: acendimento + 1º Show Natal Alvorada','Momento Petrobras 3 abre o primeiro espetáculo de luzes',null,'show',
+ {Palco:'O Presidente aciona o botão às 19h30',Tenda:'Momento Petrobras, depois Show Natal Alvorada',Árvore:'Acende pela primeira vez e entra no show',Luz:'Timecode, tudo junto',Som:'Trilha do show'}],
+['19:36','19:39:30','Mensagem do Presidente','Feliz Natal ao público',null,'img:3d/fala.jpg',
+ {Palco:'Mensagem de Feliz Natal',Tenda:'Estático: céu com moldura e o logo Natal Alvorada (só na fala)',Obs:'A criar: versão estática com o logo do projeto, que entra só na hora da fala',Árvore:'Estrela acesa, brilho baixo',Som:'Microfone do palco'}],
+['19:39:30','19:40','Momento Petrobras 4','30 s · abre a orquestra',null,'img:3d/cart_petro_tenda.jpg',
+ {Tenda:'Momento Petrobras',Árvore:'Momento Petrobras',Som:'Áudio do Momento Petrobras'}],
+['19:40','20:44:30','Orquestra Ouro Preto','Show de música com o Presidente · fim estimado 20h40',['musica',['33','34','35','36']],null,
+ {Palco:'Orquestra Ouro Preto, com a presença do Presidente',Tenda:'Só partículas e palavras, no audiorreativo',Árvore:'Palavras',Luz:'Luz do palco',Som:'Orquestra'}],
+['20:44:30','20:53','Momento Petrobras 5 + Show Natal Alvorada 2','30 s + 8:00',null,'show',
+ {Tenda:'Momento Petrobras, depois o show',Árvore:'Momento Petrobras, depois o show',Luz:'Timecode',Som:'Trilha do show'}],
+['20:53','21:14:30','Audiorreativo 1','Mais natalino',['eco',['43','40','38']],null,
+ {Tenda:'Medalhão do Cerrado, Noel Voador e Noel Sanfoneiro',Árvore:'Os mesmos conteúdos',Luz:'Estado de luz do audiorreativo',Som:'Playlist aleatória'}],
+['20:57','20:58','Momento dos patrocinadores 3','60 s',null,'img:3d/cart_arvore.jpg',
+ {Tenda:'Logos dos patrocinadores',Árvore:'Só os nomes',Som:'Áudio do momento'}],
+['21:14:30','21:23','Momento Petrobras 6 + Show Natal Alvorada 3','30 s + 8:00',null,'show',
+ {Tenda:'Momento Petrobras, depois o show',Árvore:'Momento Petrobras, depois o show',Luz:'Timecode',Som:'Trilha do show'}],
+['21:23','21:44:30','Audiorreativo 2','',['eco',['25','18','3','31']],null,
+ {Tenda:'Pelourinho, Bumba Meu Boi, Enfeites e Marajoara Pop',Árvore:'Os mesmos conteúdos',Luz:'Estado de luz do audiorreativo',Som:'Playlist aleatória'}],
+['21:30','21:31','Momento dos patrocinadores 4','60 s',null,'img:3d/cart_arvore.jpg',
+ {Tenda:'Logos dos patrocinadores',Árvore:'Só os nomes',Som:'Áudio do momento'}],
+['21:44:30','21:53','Momento Petrobras 7 + Show Natal Alvorada 4','30 s + 8:00 · última da noite',null,'show',
+ {Tenda:'Momento Petrobras, depois o show',Árvore:'Momento Petrobras, depois o show',Luz:'Timecode',Som:'Trilha do show'}],
+['21:53','22:00','Encerramento','Brasília e nebulosas, fecha no emblema',['eco',['8','33']],null,
+ {Tenda:'Brasília e Nebulosa, termina no emblema',Árvore:'Brasília e palavras',Luz:'Estado de luz do audiorreativo',Som:'Playlist, fade às 22h'}]
+];
+const NPC={calmo:['9','36','33','35']};
+const npList=k=>Array.isArray(k)?k[1].map(id=>C.find(c=>c[0]===id)):k==='calmo'||k==='musica'?SMU.map(id=>C.find(c=>c[0]===id)):C.filter(c=>c[4]===k);
+const npBox=document.getElementById('np-page'),npStrip=document.getElementById('np-strip');
+let np=0;
+npStrip.innerHTML=NP.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}"><time>${p[0]}</time>${p[2]}</button>`).join('');
+function npRender(){
+ const p=NP[np],rows=Object.entries(p[6]).map(([k,v])=>`<div class="${k==='Atenção'?'warn':k==='Obs'?'obs':''}"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ let media='';
+ if(p[4]){const L=npList(p[4]);media=`<p class="small" style="margin:0 0 8px">${L.length} conteúdos rodando neste período${Array.isArray(p[4])?(p[4][0]==='musica'?' · ♪ show de música':''):M[p[4]]?' · '+tag(p[4]):' · ♪ show de música'} · toque para ver o previz</p><div class="np-grid">${L.map(c=>`<button type="button" class="np-c" data-arq="${c[2]}" data-s="${c[3]}"><img src="img/t/${c[2]}.jpg" alt="" loading="lazy"><span>${c[0]} · ${c[1]}</span></button>`).join('')}</div><div class="np-player" hidden></div>`}
+ else if(p[5]==='show')media=`<video controls playsinline preload="metadata" poster="img/v/capa_tenda.jpg" src="vid/show_viagem.mp4"></video>`;
+ else media=`<img src="img/${p[5].slice(4)}" alt="" style="width:100%;border-radius:12px">`;
+ npBox.innerHTML=`<div class="np-head"><span class="np-n">${np+1} / ${NP.length}</span><time>${p[0]}${p[1]?' – '+p[1]:''}</time><h3>${p[2]}</h3><p>${p[3]}</p></div><div class="np-body"><dl class="np-dl">${rows}</dl><div>${media}</div></div>`;
+ npStrip.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===np));
+ const cur=npStrip.children[np];npStrip.scrollTo({left:cur.offsetLeft-npStrip.clientWidth/2+cur.clientWidth/2,behavior:'smooth'});
+ document.getElementById('np-prev').disabled=np===0;document.getElementById('np-next').disabled=np===NP.length-1;
+}
+const npGo=i=>{np=Math.max(0,Math.min(NP.length-1,i));npRender()};
+npStrip.addEventListener('click',e=>{const b=e.target.closest('button');if(b)npGo(+b.dataset.i)});
+document.getElementById('np-prev').onclick=()=>npGo(np-1);
+document.getElementById('np-next').onclick=()=>npGo(np+1);
+document.getElementById('noite12').addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')npGo(np+1);if(e.key==='ArrowLeft')npGo(np-1)});
+npBox.addEventListener('click',e=>{const b=e.target.closest('.np-c');if(!b)return;const pl=npBox.querySelector('.np-player');
+ npBox.querySelectorAll('.np-c').forEach(x=>x.classList.toggle('on',x===b));pl.hidden=false;
+ pl.innerHTML=`<video controls autoplay playsinline src="${vsrc(b.dataset.arq,b.dataset.s)}"></video><p class="small">${b.querySelector('span').textContent}</p>`;});
+npRender();
+const VG=[['s120','N_bandeirinhas'],['s250','46_bichos_do_cerrado'],['s330','32_fitinhas_do_bonfim'],['s400','17_frevo']];
+const SMH=[['21','31','30','15'],['16','33','35','45'],['1','11','44','2'],['5','7','4','34']];
+const EK=['baiao','forro','carimbo','cerrado','baiana','samba','ceu'];
+const crCol={eco:'#95cdaa',viagem:'#ffe784',mp:'#d6221b',pat:'#f9b849',musica:'#8fa3d6',idv:'#3fa7d6'};
+const crName={eco:'Audiorreativo',viagem:'Show Natal Alvorada',mp:'Momento Petrobras',pat:'Momento dos patrocinadores',musica:'Show de música',idv:'Conteúdo especial'};
+const byId=id=>C.find(c=>c[0]===id);
+const hm=m=>{const s=Math.round(m*60)+18*3600;return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+(s%60?':'+String(s%60).padStart(2,'0'):'')};
+const dur=m=>m<1?Math.round(m*60)+' s':Math.round(m)+' min';
+const CRS=[];let crEi=0;
+function crCard(e,vi,mi){
+ let sl=[],title=e.title,many=false;
+ const ct=c=>({t:`img/t/${c[2]}.jpg`,a:`img/a/${c[2]}.jpg`,n:c[0]+' · '+c[1],arq:c[2],s:c[3]});
+ if(e.ids){sl=e.ids.map(byId).map(ct);many=true}
+ else if(e.k==='eco'){sl=C.filter(c=>c[4]===e.eco).slice(0,4).map(ct);many=true;title=title||M[e.eco][0].split('·')[1].trim()}
+ else if(e.k==='musica'){sl=SMH[mi%4].map(byId).map(ct);many=true}
+ else if(e.k==='viagem')sl=[{t:'img/3d/capa_tenda.jpg',a:'img/3d/capa_arvore.jpg',n:'Show Natal Alvorada',show:1}];
+ else if(e.k==='mp')sl=[{t:'img/3d/cart_petro_tenda.jpg',a:'img/3d/cart_petro_arvore.jpg',n:'Momento Petrobras'}];
+ else if(e.k==='pat')sl=[{t:'img/3d/cart_tenda.jpg',a:'img/3d/cart_arvore.jpg',n:'Momento dos patrocinadores'}];
+ else sl=[{t:'img/'+(e.img||'3d/cart_ceu.jpg'),a:e.off?null:'img/3d/capa_arvore.jpg',n:e.title+' · conteúdo a criar'}];
+ if(e.k==='eco'){const k=crEi++%3,v=['','2','3'][k];sl.push({t:`img/3d/idv${v}_tenda.jpg`,a:`img/3d/idv${v}_arvore.jpg`,n:`${['47','48','54'][k]} · Layout IDV${k+1} · em criação pela TG`,idv:1})}
+ if(e.k==='musica')sl.unshift({t:'img/3d/capa_musica_tenda.jpg',a:'img/a/41_caleidoscopio_natalino.jpg',n:'Show de música · audiorreativo sobre a cama do conteúdo 41'});
+ if(e.off)sl=sl.map(x=>({...x,a:null}));
+ const id=CRS.push(sl)-1;
+ return `<article class="crc" style="--c:${crCol[e.k]}">
+ <header><time>${hm(e.a)}</time><span>${dur(e.b-e.a)}</span></header>
+ <div class="crtx"><b class="crk">${crName[e.k]}</b><h4>${e.k==='eco'||e.k==='musica'?title:(e.title||'&nbsp;')}</h4>
+ <div class="crpills">${e.pres?'<span class="crp">com o Presidente</span>':''}${e.criar?'<span class="crm" style="background:#3fa7d6">a criar</span>':''}${e.mp?'<span class="crm">abre com M. Petrobras</span>':''}</div></div>
+ <div class="car" data-id="${id}">${sl.map((x,i)=>`<button type="button" class="sl" data-i="${i}" aria-label="Ampliar ${x.n}"><span class="crt"><img src="${x.t}" alt="" loading="lazy"></span><span class="cra">${x.a?`<img src="${x.a}" alt="" loading="lazy">`:'<i>árvore apagada</i>'}</span></button>`).join('')}</div>
+ ${many?`<div class="crmini" data-id="${id}">${sl.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${x.n}" class="${i?'':'on'}${x.idv?' idv':''}"><img src="${x.t}" alt="" loading="lazy"></button>`).join('')}</div><span class="crn">${sl[0].n}</span>`:''}
+ ${e.go!=null?`<button type="button" class="crgo" data-go="${e.go}">Ver página ›</button>`:''}
+</article>`}
+function crPadrao(){const E=[{k:'eco',eco:'ceu',a:0,b:29.5}];
+ for(let i=0;i<7;i++){const s=30+30*i;E.push({k:'mp',a:s-.5,b:s});E.push({k:'viagem',a:s,b:s+8,title:(i+1)+' de 7'});E.push({k:'eco',eco:EK[i],a:s+8,b:i<6?s+29.5:240});if(i<4)E.push({k:'pat',a:15+60*i,b:16+60*i})}
+ return E.sort((x,y)=>x.a-y.a)}
+function crAbertura(){const tm=x=>{const[h,m,s]=x.split(':').map(Number);return (h-18)*60+m+(s||0)/60};
+ return NP.map((p,i)=>{const a=tm(p[0]),b=tm(p[1]),e={a,b,go:i,off:a<89.5};
+  if(Array.isArray(p[4])){e.k=p[4][0];e.ids=p[4][1];e.title=p[2];e.pres=/Presidente/.test(p[3])}
+  else if(p[4]==='musica'){e.k='musica';e.title=p[2];e.pres=/Presidente/.test(p[3])}
+  else if(p[4]){e.k='eco';e.eco=p[4]}
+  else if(p[5]==='show'){e.k='viagem';e.mp=/Momento Petrobras/.test(p[2]);e.title=p[2].replace(/Momento Petrobras \d \+ /,'')}
+  else if(/cart_petro/.test(p[5])){e.k='mp';e.title=(p[3].split('·')[1]||'').trim()}
+  else if(/Momento dos patrocinadores/.test(p[2])){e.k='pat'}
+  else {e.k='idv';e.title=p[2];e.pres=1;e.img=p[5].slice(4);e.criar=1}
+  return e})}
+const crBox=document.getElementById('crv');
+function crShow(){return crAbertura().map(e=>{const x={...e,go:null,off:false,pres:false,criar:false};
+ if(e.k==='idv'){x.k='eco';x.ids=e.title.startsWith('Chegada')?['42','43','45']:['9','8','11'];x.title='Audiorreativo';if(!e.title.startsWith('Chegada')){x.a=e.a+2;}}
+ if(e.k==='viagem'&&/Botão/.test(e.title||'')){x.title='1º show';x.mp=true}
+ if(e.k==='musica')x.title='Show no palco';
+ if(e.k==='mp'&&/abre o Pé|abre a orq/.test(e.title))x.title='abre o show';
+ return x})}
+function crDraw(n){let vi=0,mi=0;CRS.length=0;crEi=0;const E=n==='padrao'?crPadrao():n==='show'?crShow():crAbertura();
+ crBox.innerHTML=E.map(e=>crCard(e,e.k==='viagem'?vi++:vi,e.k==='musica'?mi++:mi)).join('');
+ document.getElementById('cr-note').textContent=n==='show'?'Igual à abertura, sem o Presidente: chegada e fala viram audiorreativo.':'Deslize as imagens dos audiorreativos · toque para ampliar.'}
+const crTabs=document.getElementById('cr-tabs');
+crTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;crTabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));crDraw(b.dataset.n)});
+const crSync=car=>{const i=Math.round(car.scrollLeft/car.clientWidth),art=car.closest('.crc'),mini=art.querySelector('.crmini');if(!mini)return;mini.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));art.querySelector('.crn').textContent=CRS[+car.dataset.id][i].n};
+crBox.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('car'))crSync(e.target)},true);
+const lb=document.getElementById('lb');let lbL=[],lbI=0;
+function lbShow(){const x=lbL[lbI];lb.querySelector('.lb-in').innerHTML=`<div class="lb-t"><img src="${x.t}" alt="Tenda"></div><div class="lb-a">${x.a?`<img src="${x.a}" alt="Árvore">`:'<i>árvore apagada</i>'}</div><div class="lb-cap"><b>${x.n}</b>${x.arq||x.show?'<button type="button" class="play lb-play">▶ Assistir previz</button>':''}<span>${lbL.length>1?(lbI+1)+' / '+lbL.length:''}</span></div>`;
+ lb.querySelector('.lb-p').hidden=lb.querySelector('.lb-n').hidden=lbL.length<2}
+function lbOpen(L,i){lbL=L;lbI=i;lbShow();lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
+function lbClose(){lb.hidden=true;document.body.style.overflow='';lb.querySelector('.lb-in').innerHTML=''}
+const lbMove=d=>{lbI=(lbI+d+lbL.length)%lbL.length;lbShow()};
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lb-x'))return lbClose();if(e.target.closest('.lb-p'))return lbMove(-1);if(e.target.closest('.lb-n'))return lbMove(1);
+ if(e.target.closest('.lb-play')){const x=lbL[lbI];lb.querySelector('.lb-t').innerHTML=`<video controls autoplay playsinline src="${x.show?'vid/show_viagem.mp4':vsrc(x.arq,x.s)}"></video>`;lb.querySelector('.lb-a').hidden=true;e.target.remove()}});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbMove(1);if(e.key==='ArrowLeft')lbMove(-1)});
+let lbX=null;lb.addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(lbX==null||e.target.tagName==='VIDEO')return;const d=e.changedTouches[0].clientX-lbX;if(Math.abs(d)>50)lbMove(d<0?1:-1);lbX=null});
+crBox.addEventListener('click',e=>{
+ const s=e.target.closest('.sl');if(s){lbOpen(CRS[+s.closest('.car').dataset.id],+s.dataset.i);return}
+ const m=e.target.closest('.crmini button');if(m){const car=m.closest('.crc').querySelector('.car');car.scrollTo({left:car.clientWidth*+m.dataset.i,behavior:'smooth'});return}
+ const g=e.target.closest('.crgo');if(g){npGo(+g.dataset.go);document.getElementById('noite12').scrollIntoView({behavior:'smooth'})}});
+crDraw('abertura');
+
+}
+</script>
+
+</body>
+</html>
