@@ -471,11 +471,11 @@ function crPadrao(){const E=[{k:'eco',eco:'ceu',a:0,b:29.5}];
  for(let i=0;i<7;i++){const s=30+30*i;E.push({k:'mp',a:s-.5,b:s});E.push({k:'viagem',a:s,b:s+8,title:(i+1)+' de 7'});E.push({k:'eco',eco:EK[i],a:s+8,b:i<6?s+29.5:240});if(i<4)E.push({k:'pat',a:15+60*i,b:16+60*i})}
  return E.sort((x,y)=>x.a-y.a)}
 function crAbertura(){const tm=x=>{const[h,m,s]=x.split(':').map(Number);return (h-18)*60+m+(s||0)/60};
- return NP.map((p,i)=>{const a=tm(p[0]),b=tm(p[1]),e={a,b,go:i,off:a<89.5};
+ return NP.flatMap((p,i)=>{const a=tm(p[0]),b=tm(p[1]),e={a,b,go:i,off:a<89.5};
   if(Array.isArray(p[4])){e.k=p[4][0];e.ids=p[4][1];e.title=p[2];e.pres=/Presidente/.test(p[3])}
   else if(p[4]==='musica'){e.k='musica';e.title=p[2];e.pres=/Presidente/.test(p[3])}
   else if(p[4]){e.k='eco';e.eco=p[4]}
-  else if(p[5]==='show'){e.k='viagem';e.mp=/Momento Petrobras/.test(p[2]);e.title=p[2].replace(/Momento Petrobras \d \+ /,'')}
+  else if(p[5]==='show'){e.k='viagem';e.title=p[2].replace(/Momento Petrobras \d \+ /,'');if(/Momento Petrobras/.test(p[2]+p[3])){const m={k:'mp',a,b:a+.5,go:i,off:e.off,title:'abre o show'};e.a=a+.5;e.off=false;return [m,e]}}
   else if(/cart_petro/.test(p[5])){e.k='mp';e.title=(p[3].split('·')[1]||'').trim()}
   else if(/Momento dos patrocinadores/.test(p[2])){e.k='pat'}
   else {e.k='idv';e.title=p[2];e.pres=1;e.img=p[5].slice(4);e.criar=1}
@@ -483,7 +483,7 @@ function crAbertura(){const tm=x=>{const[h,m,s]=x.split(':').map(Number);return 
 const crBox=document.getElementById('crv');
 function crShow(){return crAbertura().map(e=>{const x={...e,go:null,off:false,pres:false,criar:false};
  if(e.k==='idv'){x.k='eco';x.ids=e.title.startsWith('Chegada')?['42','43','45']:['9','8','11'];x.title='Audiorreativo';if(!e.title.startsWith('Chegada')){x.a=e.a+2;}}
- if(e.k==='viagem'&&/Botão/.test(e.title||'')){x.title='1º show';x.mp=true}
+ if(e.k==='viagem'&&/Botão/.test(e.title||''))x.title='1º show';
  if(e.k==='musica')x.title='Show no palco';
  if(e.k==='mp'&&/abre o Pé|abre a orq/.test(e.title))x.title='abre o show';
  return x})}
