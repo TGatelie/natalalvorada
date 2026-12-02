@@ -486,10 +486,12 @@ function crShow(){return crAbertura().map(e=>{const x={...e,go:null,off:false,pr
  if(e.k==='viagem'&&/Botão/.test(e.title||''))x.title='1º show';
  if(e.k==='musica')x.title='Show no palco';
  if(e.k==='mp'&&/abre o Pé|abre a orq/.test(e.title))x.title='abre o show';
- return x})}
+ if(e.k==='eco'&&(e.a===173||e.a===203))x.a=e.a-8.5;
+ if(e.k==='viagem'&&e.a===225)x.title='2º show · último da noite';
+ return x}).filter(x=>!((x.k==='viagem'||x.k==='mp')&&(x.a===164.5||x.a===165||x.a===194.5||x.a===195)))}
 function crDraw(n){let vi=0,mi=0;CRS.length=0;crEi=0;const E=n==='padrao'?crPadrao():n==='show'?crShow():crAbertura();
  crBox.innerHTML=E.map(e=>crCard(e,e.k==='viagem'?vi++:vi,e.k==='musica'?mi++:mi)).join('');
- document.getElementById('cr-note').textContent=n==='show'?'Igual à abertura, sem o Presidente: chegada e fala viram audiorreativo.':'Deslize as imagens dos audiorreativos · toque para ampliar.'}
+ document.getElementById('cr-note').textContent=n==='show'?'Igual à abertura, sem o Presidente: chegada e fala viram audiorreativo. Só 2 Shows Natal Alvorada (19:30 e 21:45).':'Deslize as imagens dos audiorreativos · toque para ampliar.'}
 const crTabs=document.getElementById('cr-tabs');
 crTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;crTabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));crDraw(b.dataset.n)});
 const crSync=car=>{const i=Math.round(car.scrollLeft/car.clientWidth),art=car.closest('.crc'),mini=art.querySelector('.crmini');if(!mini)return;mini.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));art.querySelector('.crn').textContent=CRS[+car.dataset.id][i].n};
